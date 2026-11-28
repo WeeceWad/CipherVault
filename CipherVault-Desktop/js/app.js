@@ -1752,15 +1752,29 @@
             this.showToast("Unlock your vault before creating folders.");
             return;
           }
-          const name = prompt("Enter new folder name:");
-          if (!name || !name.trim()) return;
-
-          this.folders.push({ id: "folder_" + Date.now(), name: name.trim() });
-          this.renderFoldersList();
-          await this.saveFolders();
-          this.showToast("Folder created!");
+          // Electron does not implement window.prompt() (it returns null), so
+          // the name is collected with an in-app modal instead.
+          const input = document.getElementById("new-folder-name");
+          input.value = "";
+          this.openModal("modal-new-folder");
+          setTimeout(() => input.focus(), 0);
         });
       }
+
+      const closeNewFolder = () => this.closeModal("modal-new-folder");
+      document.getElementById("btn-close-new-folder")?.addEventListener("click", closeNewFolder);
+      document.getElementById("btn-cancel-new-folder")?.addEventListener("click", closeNewFolder);
+      document.getElementById("form-new-folder")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("new-folder-name").value.trim();
+        if (!name) return;
+        closeNewFolder();
+
+        this.folders.push({ id: "folder_" + Date.now(), name });
+        this.renderFoldersList();
+        await this.saveFolders();
+        this.showToast("Folder created!");
+      });
 
       const btnEmptyTrash = document.getElementById("btn-empty-trash");
       if (btnEmptyTrash) {
