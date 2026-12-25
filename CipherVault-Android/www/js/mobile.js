@@ -1630,15 +1630,15 @@
       const meta = typeMeta(item.type);
       const icon = el('div', { class: 'row-icon', html: meta.icon });
 
-      // Favicon for anything with a domain, falling back to the type glyph.
+      // A local letter tile for anything with a domain, falling back to the
+      // type glyph. Deliberately not a remote favicon: fetching icons from a
+      // third party would tell it every site you have a login for.
       const site = item.data.url || item.data.relyingParty;
       if (site) {
         try {
           const host = new URL(site.startsWith('http') ? site : `https://${site}`).hostname;
-          const img = new Image();
-          img.src = `https://www.google.com/s2/favicons?domain=${host}&sz=64`;
-          img.alt = '';
-          img.onload = () => { icon.innerHTML = ''; icon.appendChild(img); };
+          icon.textContent = (host.replace(/^www\./, '')[0] || '?').toUpperCase();
+          icon.classList.add('row-icon-letter');
         } catch (e) { /* not a URL; keep the glyph */ }
       }
 
