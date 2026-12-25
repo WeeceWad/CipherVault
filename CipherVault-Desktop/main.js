@@ -58,7 +58,7 @@ const CONTENT_SECURITY_POLICY = [
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "img-src 'self' data: https://www.google.com https://*.gstatic.com",
+  "img-src 'self' data:",
   [
     "connect-src 'self'",
     'https://identitytoolkit.googleapis.com',

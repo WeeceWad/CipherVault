@@ -2519,7 +2519,10 @@
         if (websiteUrl) {
           try {
             const urlObj = new URL(websiteUrl.startsWith('http') ? websiteUrl : 'https://' + websiteUrl);
-            iconHtml = `<img src="https://www.google.com/s2/favicons?domain=${urlObj.hostname}&sz=64" alt="" style="width:24px; height:24px; border-radius:4px; filter: grayscale(100%) opacity(0.8);">`;
+            // A local letter tile rather than a remote favicon: fetching icons from
+            // a third party would tell it every site you have a login for.
+            const letter = (urlObj.hostname.replace(/^www\./, "")[0] || "?").toUpperCase();
+            iconHtml = `<span aria-hidden="true" style="width:24px; height:24px; border-radius:4px; display:inline-flex; align-items:center; justify-content:center; background:var(--bg-input); color:var(--text-secondary); font-size:12px; font-weight:700;">${this.escapeHtml(letter)}</span>`;
           } catch(e) {
             iconHtml = `<svg viewBox="0 0 24 24" style="width:24px;height:24px;color:var(--text-secondary);"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>`;
           }
